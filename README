@@ -1,0 +1,135 @@
+# obsidian-note-tree
+
+Visualize the folder structure of your Obsidian Vault, displaying a hierarchical
+tree with the total note count per directory
+
+---
+
+## Overview
+
+`obsidian-note-tree` is a command-line interface (CLI) tool designed to help you
+quickly understand the organization and scale of your Obsidian vault.
+
+It generates an aesthetic, terminal-based tree view (similar to the standard
+`tree` command) and overlays essential metadata: the **accumulated count of
+Markdown notes** (`.md` files) contained within each folder.
+
+This is especially useful for vault maintenance, organization, and getting a
+quick, quantifiable overview of your knowledge base.
+
+## 🚀 Installation
+
+The recommended way to install `obsidian-note-tree` is by cloning the repository
+and building the executable locally using Deno.
+
+### Prerequisites
+
+- You must have **Deno** installed on your system.
+
+### Steps
+
+1. **Clone the Repository:**
+   ```bash
+   git clone <URL_to_your_repo>
+   cd obsidian-note-tree
+   ```
+
+2. **Build the Executable:** Use Deno to compile the script into a single,
+   standalone binary:
+   ```bash
+   deno task build
+   ```
+
+3. **Make it Executable (if necessary) and Move to PATH:** Ensure the compiled
+   file has executable permissions and move it to a directory included in your
+   system's PATH (e.g., `/usr/local/bin/` or `~/bin/`) so you can run it from
+   anywhere.
+   ```bash
+   chmod u+x obsidian-note-tree
+   sudo mv obsidian-note-tree /usr/local/bin/
+   ```
+   _(Note: You might need to adjust the final destination folder based on your
+   operating system and user permissions.)_
+
+## 🛠️ Usage
+
+To run the tool, you must provide the path to your Obsidian vault as the first
+positional argument.
+
+### Basic Syntax
+
+```bash
+obsidian-note-tree <vault_path> [options]
+```
+
+### Arguments
+
+| Argument           | Description                                                             |
+| :----------------- | :---------------------------------------------------------------------- |
+| **`<vault_path>`** | The full or relative path to the root directory of your Obsidian vault. |
+
+### Options
+
+| Option        | Long Form           | Description                                                                                   |
+| :------------ | :------------------ | :-------------------------------------------------------------------------------------------- |
+| `-f <folder>` | `--folder <folder>` | Show the tree starting from a specific subfolder inside the vault (e.g., `-f Readings`).      |
+| `-i`          | `--include-hidden`  | Include hidden files and folders in the output (e.g., the `.obsidian/` configuration folder). |
+| `-h`          | `--help`            | Display the help message and exit.                                                            |
+
+## 💡 Examples
+
+Here are common ways to use the `obsidian-note-tree` command:
+
+### 1. View the entire vault
+
+Displays the structure and note counts of the entire vault, omitting hidden
+files.
+
+```bash
+obsidian-note-tree /home/user/MyKnowledgeVault
+```
+
+### 2. Focus on a specific subfolder
+
+Only displays the structure and counts for the `Writing` folder:
+
+```bash
+obsidian-note-tree /home/alexander/Sync/Obsidian -f Writing
+```
+
+### 3. Include hidden files
+
+Displays all files and folders that begin with a dot (`.`), which are ignored by
+default. This is essential for auditing **metadata folders** (like `.obsidian`),
+**version control** (`.git`), **sync files** (`.stfolder`), and counting notes
+stored in the **trash or version history** (`.trash`, `.stversions`).
+
+```bash
+obsidian-note-tree /home/user/MyKnowledgeVault --include-hidden
+```
+
+## Example Output
+
+This is how the tool represents the hierarchical data and note counts:
+
+```bash
+Vault: /home/user/Obsidian
+├── Obsidian [281 notes]
+│   ├── Games [2 notes]
+│   ├── Movies [7 notes]
+│   ├── Programming [5 notes]
+│   │   ├── Bash [3 notes]
+│   │   │   ├── Comandos [2 notes]
+│   ├── Readings [28 notes]
+│   ├── Reflections [135 notes]
+│   ├── Writing [61 notes]
+...
+Total notes: 281
+```
+
+## Notes
+
+- By default, files and folders starting with a dot (`.`) are not shown. Use the
+  `-i` flag to include them.
+- The folder specified with the `-f` option must exist directly inside the vault
+  path.
